@@ -1,0 +1,8 @@
+{
+  "name": "lock-indicator-icon-tools",
+  "version": "1.2.2",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "generate": "node generate.cjs" },
+  "dependencies": { "sharp": "0.35.4" }
+}

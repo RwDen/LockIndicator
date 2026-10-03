@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\LockIndicator.ico</ApplicationIcon>
+    <AssemblyName>LockIndicator</AssemblyName>
+    <RootNamespace>LockIndicator</RootNamespace>
+    <Version>1.2.2</Version>
+    <Copyright>Copyright (c) 2026 Lock Indicator contributors</Copyright>
+    <PublishTrimmed>false</PublishTrimmed>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\LockIndicator.ico" LogicalName="LockIndicator.Assets.LockIndicator.ico" />
+    <EmbeddedResource Include="Assets\SoftChime-ON.wav" LogicalName="LockIndicator.Assets.SoftChime-ON.wav" />
+    <EmbeddedResource Include="Assets\SoftChime-OFF.wav" LogicalName="LockIndicator.Assets.SoftChime-OFF.wav" />
+  </ItemGroup>
+</Project>
+
+

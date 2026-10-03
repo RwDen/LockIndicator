@@ -1,0 +1,40 @@
+# Build and publish output
+**/bin/
+**/obj/
+/dist/
+/artifacts/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+
+# IDE and user-specific files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+
+# User settings, diagnostic logs and temporary archives
+settings.json
+settings-backup.json
+*-backup.json
+*.jsonl
+*.log
+*.tmp
+*.zip
+*.pdb
+.DS_Store
+Thumbs.db
+
+# Assets such as .ico, .png and .wav are intentionally tracked.
