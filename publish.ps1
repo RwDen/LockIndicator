@@ -1,9 +1,26 @@
+param([switch]$UseBuiltExe)
 $ErrorActionPreference = 'Stop'
-$project = Join-Path $PSScriptRoot 'src\LockIndicator\LockIndicator.csproj'
-$output = Join-Path $PSScriptRoot 'dist\win-x64'
-dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:PublishReadyToRun=false -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -p:DebugType=None -p:DebugSymbols=false -p:CopyOutputSymbolsToPublishDirectory=false -o $output --nologo
-if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
-Copy-Item (Join-Path $PSScriptRoot 'LICENSE') $output -Force
-Copy-Item (Join-Path $PSScriptRoot 'THIRD-PARTY-NOTICES.md') $output -Force
-Copy-Item (Join-Path $PSScriptRoot 'licenses') $output -Recurse -Force
-Write-Host "Published to $output"
+if (-not $UseBuiltExe) { & (Join-Path $PSScriptRoot 'build.ps1') }
+$name = 'LockIndicator-v1.3.0-win-x64'
+$dist = Join-Path $PSScriptRoot 'dist'
+$dest = Join-Path $dist $name
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
+$inputs = @('artifacts\LockIndicator.exe', 'LICENSE', 'THIRD-PARTY-NOTICES.md','docs\README.txt')
+foreach ($inputFile in $inputs) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $inputFile) -Destination $dest -Force
+}
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zipPath = Join-Path $dist "$name.zip"
+$stream = [System.IO.File]::Create($zipPath)
+try {
+    $archive = [System.IO.Compression.ZipArchive]::new($stream, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($inputFile in $inputs) {
+            $leaf = Split-Path $inputFile -Leaf
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $archive, (Join-Path $dest $leaf), "$name/$leaf",
+                [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
+    } finally { $archive.Dispose() }
+} finally { $stream.Dispose() }
+Get-FileHash -LiteralPath (Join-Path $dest 'LockIndicator.exe'), $zipPath -Algorithm SHA256

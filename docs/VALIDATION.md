@@ -1,30 +1,28 @@
-# Validation — v1.2.2
+# Validation · v1.3.0
 
-The application logic and runtime assets in this public snapshot match the previously tested v1.2.2. Only licensing metadata, documentation, build/release packaging and optional development tools were prepared for publication.
+## Release build
 
-## Existing runtime evidence
+Windows 11 x64, MSVC 19.44, static runtime. The native EXE is 292,864 bytes (286 KiB), compared with 51,797,752 bytes in the published v1.2.2 ZIP. The Windows packages are 183,948 and 46,183,923 bytes respectively. The old ZIP was matched to its GitHub SHA-256 digest. Direct imports are Windows system libraries.
 
-- Windows 11, 96 DPI; 70/70 current-spec regression checks passed.
-- Tests cover silent startup, current-state theme preview, saved settings, OSD styles, foreground preservation, active work-area placement, timed hiding, selected-key layouts and rapid notification replacement.
-- All four themes were rendered at 100/125/150/200% with ON/OFF states. Eight 200% outputs matched the earlier baseline byte for byte.
-- The final compressed EXE was launched with a fresh bundle cache and an invalid DOTNET_ROOT path; it ran normally. This is not a test on a separate PC without any installed .NET.
-- Twenty real Caps/Num/Scroll notification events preserved the foreground handle. This includes twelve rapid Caps toggles.
-- A second EXE instance exited with code 0 while one instance remained running.
-- Startup registration and removal were checked at the registry level; a new Windows login was not tested.
-- Chime resources loaded and the playback path was exercised; audible quality was not separately assessed.
-- The latest click-through coordinate check happened after the OSD had hidden, so it was not counted as a fresh live click-through success. Window-style checks passed; the implementation is unchanged.
-- Real 125/150% display-setting transitions were not tested. The scale checks above refer to rendering.
+- The final EXE started silently with a v1.2.2 profile, refreshed the enabled startup value with the quoted EXE path, rejected a second instance and exited normally. The original settings hash and startup values were verified after restoration.
+- [Regression suite](../tests/regression.cpp) passed migration, sound on/off, malformed JSON, failed save, mapping repeat and failure handling, PCM sample and clipping checks, 288 rendered frames, 160 menu state changes and 100 menu lifecycles. The last two groups of 50 had identical GDI and USER counts.
+- [Theme sheet](themes-v1.3.png) uses the release renderer. The [menu reference](tray-v1.3.png) shows separately captured Windows popups.
 
-## Resident-resource spot check
+## Same-PC performance comparison
 
-Working Set / Private Memory, MiB; CPU is normalized to all logical processors. GPU is the sampled busiest process GPU-engine utilization. The post-OSD sample was taken after the last OSD hid.
+Measurements from the native pre-release build and public v1.2.2 on one Windows 11 PC. These are indicative measurements. File sizes above are from the actual release.
 
-| Point | Working Set | Private | CPU | GPU | GDI / USER |
-|---|---:|---:|---:|---:|---:|
-| About 30 seconds after launch | 115.15 | 50.45 | 0.0% | 0.0% | 14 / 14 |
-| After five further idle minutes | 114.86 | 50.38 | 0.0% | 0.0% | 14 / 14 |
-| After 42 OSD notifications | 124.84 | 54.70 | 0.0% | 0.0% | 16 / 33 |
+| Metric | v1.2.2 | Native v1.3 build |
+|---|---:|---:|
+| Idle private working set | 47.59 MiB | 1.74 MiB |
+| Idle private bytes | 50.36 MiB | 2.36 MiB |
+| First response | 253.2 ms | 43.5 ms |
+| First visible OSD | 279.9 ms | 77.1 ms |
 
-GDI/USER counts were also 16/33 after 21 notifications. No clear leak indication was observed in this short check; it is not a long-duration profiling claim.
+Startup medians cover three warm-cache launches from process creation to message response and input idle, then the first Caps notification. Both builds handled 24/24 matched Caps and Num transitions.
 
-Raw internal logs, personal settings backups, local machine identifiers and full-desktop screenshots are deliberately not part of the public source package.
+## Interactive tests before packaging
+
+The approved tray implementation was tested at 96 DPI. Consecutive theme and volume changes preserved both popup handles and positions. Four level clicks including a repeated High generated four successful playback calls, followed by one stop for Off. Keyboard selection, Esc, outside click, app switching, startup toggling, capture release and Exit passed. The OSD preserved focus and avoided the menus. Synthetic Korean IME tests exercised conversion mode and opening a Hanja candidate list.
+
+Actual mixed-scale hardware, a clean Windows 10 installation, a new Windows sign-in, elevated applications, physical AltGr layouts and long-duration reliability were not verified. Tests at 125%, 150% and 200% used renderer and menu inputs.

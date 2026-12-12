@@ -1,4 +1,4 @@
-# Asset provenance — v1.2.2
+# Asset provenance — v1.3.0
 
 The following project-authored assets are included under the root MIT LICENSE, as authorized for this public release. No downloaded stock sound, sample recording, character graphic, poster background or font binary is incorporated.
 
@@ -8,7 +8,7 @@ The following project-authored assets are included under the root MIT LICENSE, a
 | `src/LockIndicator/Assets/SoftChime-OFF.wav` | Same synthesis, 783.99 Hz | `design/audio/generate.ps1` |
 | `src/LockIndicator/Assets/LockIndicator.ico` | Original vector circle, gradient ring, A letterform, dot/grid/lines; eight optical sizes | `design/icon/generate.cjs`, `LockIndicator-master.svg` |
 | `design/icon/*.svg`, `*.png`, `*.ico` | Exports of those original vector shapes; size preview is locally composed from the icon exports | `design/icon/generate.cjs`, `preview.py` |
-| OSD graphics | Programmatic GDI+ rendering; no external raster asset | `src/LockIndicator/Rendering/` |
+| OSD graphics | Programmatic GDI+ rendering; no external raster asset | `src/LockIndicator/render.h` |
 
 The icon was developed from a supplied concept direction; pixels from that concept sheet are not copied into the shipped assets. The concept sheet and other reference images are not included in this repository. The A is a hand-authored vector letterform; UI font files are not distributed.
 
@@ -27,4 +27,4 @@ From `design/icon/`, run `npm install`, then `npm run generate`. This writes the
 
 For the icon contact sheet: `python -m pip install -r requirements.txt`, then `python preview.py`. The default font is supplied by Pillow. Optionally set `PREVIEW_FONT` to a locally licensed font file; no font file is copied into the app.
 
-Run `design/audio/generate.ps1` in PowerShell to regenerate the two WAV files in that folder. Copy them to `src/LockIndicator/Assets/` only if intentionally changing/recreating the runtime assets. No regeneration is required for building v1.2.2.
+Run `design/audio/generate.ps1` in PowerShell to regenerate the two WAV files in that folder. Copy them to `src/LockIndicator/Assets/` only if intentionally changing/recreating the runtime assets. No regeneration is required for building v1.3.0.

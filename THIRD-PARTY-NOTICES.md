@@ -2,18 +2,11 @@
 
 The project-authored application code, vector icon, and synthesized chimes are covered by the root MIT LICENSE. This does not relicense bundled third-party components.
 
-## Self-contained Windows release
+## Windows x64 release
 
-The Windows executable includes Microsoft .NET 10 / Windows Desktop runtime components. Preserve the accompanying notices when redistributing the release, including when distributing the EXE separately.
+The executable embeds the project's icon and two PCM sounds. It is compiled with Visual C++ using the static release runtime (/MT). Microsoft runtime code remains subject to the applicable Visual Studio license terms. See the [Visual Studio 2022 distribution list](https://learn.microsoft.com/visualstudio/releases/2022/redistribution). No separate VC redistributable installer, Windows SDK files or .NET runtime are included.
 
-- `licenses/dotnet-LICENSE.txt`: Microsoft .NET Library license terms from the .NET SDK 10.0.401 Windows distribution.
-- `licenses/dotnet-THIRD-PARTY-NOTICES.txt`: third-party notices from the same distribution (a broad notice set; not every listed SDK component is shipped by this application).
-- `licenses/windowsdesktop-LICENSE.txt`: .NET Foundation / contributors MIT notice supplied by the Windows Desktop SDK.
-- `licenses/windowsdesktop-THIRD-PARTY-NOTICES.txt`: Windows Desktop SDK third-party notices.
-
-Official licensing explanation: https://github.com/dotnet/core/blob/main/license-information.md
-
-Windows product/runtime packs can carry the Microsoft .NET Library license even though .NET source repositories use MIT. The application MIT license applies to project-authored portions only; third-party components remain subject to their own terms, including the distribution requirements in their accompanying license.
+GDI+, WinMM, Windows Runtime JSON and other Windows APIs are supplied by the operating system. Keep this notice and LICENSE with the distribution archive.
 
 ## Optional development tools
 

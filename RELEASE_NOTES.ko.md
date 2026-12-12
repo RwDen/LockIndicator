@@ -1,28 +1,20 @@
-# Lock Indicator v1.2.2
+# Lock Indicator v1.3.0
 
-**[English](RELEASE_NOTES.md) | 한국어**
+[Windows 10/11 x64 다운로드](https://github.com/RwDen/LockIndicator/releases/download/v1.3.0/LockIndicator-v1.3.0-win-x64.zip) · [English](https://github.com/RwDen/LockIndicator/blob/v1.3.0/RELEASE_NOTES.md)
 
-Lock Indicator는 Windows 10/11 x64용 Caps Lock / Num Lock / Scroll Lock 상태 알림 유틸리티입니다.
+C++와 Win32로 다시 구현해 실행 파일이 **286 KiB**로 작아졌습니다. .NET이나 Visual C++ 런타임을 따로 설치할 필요가 없습니다.
 
-- Self-contained 단일 EXE에 압축을 적용해 약 **111 MiB에서 49.4 MiB로**, 약 **55.5%** 줄였습니다.
-- 기존 기능과 UI는 그대로 유지합니다: 테마 4종, 키별 표시 선택, 짧은 ON/OFF Soft Chime, Windows 자동 시작, 단일 인스턴스 보호.
-- .NET을 별도로 설치할 필요가 없습니다.
-- 공개 소스 패키지에는 MIT License, 직접 제작한 에셋의 출처 기록, 제3자 라이선스 고지를 포함합니다.
+| 파일 | v1.2.2 | v1.3.0 | 감소율 |
+|---|---:|---:|---:|
+| EXE | 51,797,752 B | 292,864 B | 99.43% |
+| Windows ZIP | 46,183,923 B | 183,948 B | 99.60% |
 
-## 다운로드
+- [같은 PC에서 비교](https://github.com/RwDen/LockIndicator/blob/v1.3.0/docs/VALIDATION.md)했을 때 유휴 메모리 사용량이 줄고 실행 응답이 빨라졌습니다.
+- Lime Sorbet, Silver Mist, Olive Dusk, Glacier Night가 추가됐습니다. 대표색 원과 미리보기로 8종을 비교하세요.
+- 오른쪽 Alt를 한/영 전환으로, 오른쪽 Ctrl을 한자 변환으로 각각 지정할 수 있습니다. 기본값은 꺼짐이며 켜면 원래 보조키 기능을 대체합니다.
+- Soft Chime은 Off, Low, Normal, High 중에서 선택합니다. 같은 음량을 다시 클릭하면 한 번 더 들을 수 있습니다.
+- 설정은 바로 적용되며 하위 메뉴가 열린 채로 유지됩니다. Esc로 한 단계씩 닫거나 바깥을 클릭하세요.
 
-- `LockIndicator-v1.2.2-win-x64.zip`: 바로 실행할 수 있는 Windows x64 배포본과 재배포용 라이선스 고지.
-- `LockIndicator-v1.2.2-source.zip`: 빌드 가능한 공개 소스 패키지.
-- `SHA256SUMS.txt`: 두 ZIP과 EXE의 SHA-256 체크섬.
+기존 앱을 Exit로 종료한 뒤 사용할 폴더에 Windows ZIP을 풀고 LockIndicator.exe를 실행하세요. v1.2.2 설정이 이어지며 기존 차임 켜짐은 Low가 됩니다. 자동 시작을 켜 두었다면 등록 경로도 새 EXE로 갱신됩니다.
 
-ZIP을 풀고 `LockIndicator.exe`를 실행하세요.
-
-업데이트하기 전에 현재 실행 중인 앱을 트레이 메뉴의 **Exit**로 종료하세요. 기존 설정은 그대로 유지됩니다.
-
-배포본을 다른 곳에 재배포할 때는 `LICENSE`, `THIRD-PARTY-NOTICES.md`, `licenses` 폴더를 함께 보존해 주세요. 저장소의 MIT License는 포함된 제3자 런타임 구성요소를 재라이선스하지 않습니다.
-
-## 검증 범위
-
-v1.2.2는 **현재 사양 기준 70개 회귀 확인을 통과**했으며, 최종 압축 EXE도 실제 앱으로 실행해 확인했습니다.
-
-짧은 상주 리소스 점검에서는 명확한 누수 징후가 관찰되지 않았습니다. 실제 혼합 DPI 전환, 새로운 Windows 로그인 세션에서의 자동 시작, 주관적인 청음 검증과 관련된 한계는 `docs/VALIDATION.md`에 기록했습니다.
+소스 ZIP에는 빌드 방법이 포함됩니다. SHA256SUMS.txt로 ZIP 두 개와 압축을 푼 EXE를 확인할 수 있습니다.

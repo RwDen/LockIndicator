@@ -1,4 +1,16 @@
+param([switch]$Test)
 $ErrorActionPreference = 'Stop'
-$project = Join-Path $PSScriptRoot 'src\LockIndicator\LockIndicator.csproj'
-dotnet build $project -c Release --nologo
-if ($LASTEXITCODE -ne 0) { throw 'Release build failed.' }
+Push-Location $PSScriptRoot
+try {
+    if ($Test) {
+        & .\build.cmd test
+        if ($LASTEXITCODE -ne 0) { throw 'Test build failed.' }
+        & .\artifacts\regression.exe
+        if ($LASTEXITCODE -ne 0) { throw 'Regression check failed.' }
+    } else {
+        & .\build.cmd
+        if ($LASTEXITCODE -ne 0) { throw 'Release build failed.' }
+    }
+} finally {
+    Pop-Location
+}
